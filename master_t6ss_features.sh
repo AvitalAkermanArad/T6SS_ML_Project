@@ -91,7 +91,19 @@ else
 fi
 ## Write if every time...
 echo "Finsed the eld feature , in the file ""$name"_pfam.txt""
-
+#Run script for mix fix domains
+bash_script_path="/sci/labs/asafle/vita_26/insecticidal_proteins/scriprs/t6ss/dor_salmon_analysis/rpsblast.sh" 
+if [ -f "$bash_script_path" ]; then
+    echo "Running Bash script for extracting the pfams "
+    bash "$bash_script_path"
+else
+    echo "Bash script not found: $bash_script_path"
+#Run script for mix fix domains
+python_script_path="/sci/labs/asafle/vita_26/insecticidal_proteins/scriprs/t6ss/mix_fix_feature.py"
+if [ -f "$python_script_path" ]; then
+    echo "Running Bash script for eld pfams "
+    python3 "$python_script_path" $name
+else
 python_script_path="/sci/labs/asafle/vita_26/insecticidal_proteins/scriprs/t6ss/merge_feature_files.py"
 if [ -f "$python_script_path" ]; then
     echo "Running Bash script for eld pfams "
