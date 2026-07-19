@@ -14,9 +14,6 @@ abundant_df = pd.read_csv('/sci/labs/asafle/vita_26/insecticidal_proteins/scripr
 pntd = abundant_df["pfam"].tolist()
 pntd = [z.lower() for z in pntd]
 
-##house keeping dommains pfams csv file
-house_keeping_df=pd.read_csv('/sci/labs/asafle/vita_26/insecticidal_proteins/scriprs/t6ss/house_keeping_pfams_for_type6_pfamid.csv')
-house_keeping = house_keeping_df["pfam_id"].str.lower().tolist()
 
 ##strucrural domains pfams csv file
 strucrural_domains_df = pd.read_csv('/sci/labs/asafle/vita_26/insecticidal_proteins/scriprs/t6ss/strucrural_domains_type6_validated_by_asaf.csv', encoding='latin1')
@@ -53,9 +50,7 @@ df["popular_non_toxic_domain_presence"] = df["pfam_ids"].apply(lambda x: True  i
 df["popular_non_toxic_domain_presence"] = df["popular_non_toxic_domain_presence"].astype(int)
 
 
-#house keeping dommains presence in gene
-df["house_kp_pfams_presence"] = df["pfam_ids"].apply(lambda x: x in house_keeping)
-df["house_kp_pfams_presence"] = df["house_kp_pfams_presence"].astype(int)
+
 
 #strucrural domains presence in gene
 
