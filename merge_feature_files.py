@@ -73,7 +73,7 @@ df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist['dist'] = df_merge__si
 df_chemical_properties=pd.read_csv(f"{name}_set_chemical_properties.csv") 
 df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties=df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist.merge(df_chemical_properties,on=["gene_id","genome_id"],how="left")
 
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties.to_csv(f"{name}_features.csv")
+
 ###potentially evolved feature
 cores = "T6SS_HCP,PAAR_Motif,VGRG,Phage_GPD"
 cores_id="pfam05638,pfam05488,pfam05954"
@@ -156,5 +156,6 @@ immunity_pfms = toxic_pfms[toxic_pfms["pfam_toxity"] == "immunity"]
 immunity_pfms_list = list(immunity_pfms["pfam_real_name"])
 df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["num_immunity_domains_next_to_gene"] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["close_genes_pfams"].astype(str).apply(lambda x: sum([1 if (each in immunity_pfms_list) else 0 for each in x.split(",")[:-1] ]) if (x!="") else 0)
 print(df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["num_immunity_domains_next_to_gene"].value_counts())
-
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties.to_csv(f"{name}_features.csv")
+df_mix_fix=pd.read_csv(f"{name}_mix_fix.csv")
+df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties_mix_fix=df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties.merge(df_mix_fix,on=["gene_id","genome_id"],how="left") 
+df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties_mix_fix.to_csv(f"{name}_features.csv")
