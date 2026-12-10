@@ -143,9 +143,7 @@ def calc_charge(fastaseq):
       else:
           unrecognized_characters = unrecognized_characters + 1
           print("unrecognized character!", i)
-      # NOTE: this return is inside the loop (original indentation kept),
-      # so only the first residue is evaluated. See accompanying notes.
-      return running_sum/len(fastaseq)
+     return running_sum/len(fastaseq)
 
 def calc_mw(fastaseq):
     """
