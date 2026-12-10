@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 ###############################################################################
-# domain_features.py
+# domain__presence.py
 #
 # Description:
 #   Computes binary Pfam-domain-based features for each gene, used as input
@@ -35,10 +35,10 @@
 #   CSV with the input columns plus the five binary feature columns.
 #
 # Usage:
-#   python domain_features.py <output_file> <input_file> [--ref_dir DIR]
+#   python domain__presence.py <output_file> <input_file> [--ref_dir DIR]
 #
 # Example:
-#   python domain_features.py pos_domains.csv pos_pfam.txt --ref_dir reference_files/
+#   python domain__presence.py pos_domains.csv pos_pfam.txt --ref_dir reference_files/
 ###############################################################################
 
 import os
