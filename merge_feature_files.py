@@ -153,83 +153,63 @@ df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties=df
 ###potentially evolved feature
 # Rationale: an effector that evolved from a T6SS structural protein is
 # expected to carry a core structural domain followed by a long C-terminal
-# extension. The feature is True when a structural domain is present and more
-# than 100 residues extend beyond the last core domain.
-cores = "T6SS_HCP,PAAR_Motif,VGRG,Phage_GPD"
-cores_id="pfam05638,pfam05488,pfam05954"
-cores_list = cores.lower().split(",")
+# extension. The feature is True when more than 100 residues extend beyond
+# the end of the LAST core domain of the protein.
+
+cores = "T6SS_HCP,PAAR_Motif,VGRG,Phage_GPD,T6SS_Vgr"   
+cores_id = "pfam05638,pfam05488,pfam05954,pfam13296"
+cores_list = cores_id.lower().split(",")
+
 
 def check_struct(d):
-    """Return True if a single domain name is one of the T6SS core domains."""
-    count = 0
+    """True if a single Pfam ID is one of the T6SS core domains."""
+    return d.lower() in cores_list
 
-    if d.lower() in cores_list:
-        count += 1
-
-
-    return count > 0
 
 def last_core_domain_index(s):
-    """Return the position (index) of the LAST T6SS core domain in the gene's
-    underscore-separated domain list, or -1 if the gene has none."""
+    """Position of the LAST core domain in the gene's underscore-separated
+    Pfam ID list, or -1 if the gene has none."""
     pfams = str(s).lower().split("_")[:-1]
-    #print(pfams)
-    cor = [x for x in pfams if check_struct(x)]
-    if len(cor) > 0:
-        print("debuug",cor)
+    core_indices = [i for i, p in enumerate(pfams) if check_struct(p)]
+    return max(core_indices) if core_indices else -1
 
-    if len(cor) != 0:
 
-        i_max = 0
-        for each in cor:
-            for c in range(pfams.count(each)):
-                if (each in pfams[i_max+1:]) and (i_max!=0) :
-                    i = pfams.index(each, i_max+1)
-                    if i_max < i:
-                        i_max = i
-                elif (each in pfams[i_max:]) and (i_max==0) and c == 0:
-                    i = pfams.index(each, i_max)
-                    if i_max < i:
-                        i_max = i
-                elif (each in pfams[i_max+1:]) and (i_max==0) and c != 0:
-                    i = pfams.index(each, i_max+1)
-                    if i_max < i:
-                        i_max = i
-    else:
-        i_max = -1
-    #print(i_max)
-    return i_max
+df = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties  # short alias
 
-#print(df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["pfam_coord"])
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["last_core_domain_index"] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["pfam_ids"].apply(last_core_domain_index)
-# Removed the problematic line that was corrupting pfam_coords_list:
-complet_data["pfam_coords_list"] = complet_data["pfam_coords_list"].apply(lambda s: str(s).split(",")[:-1])
+# Index of the last core domain per gene
+df["last_core_domain_index"] = df["pfam_ids"].apply(last_core_domain_index)
 
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties.to_csv(f"{name}_features.csv")
+# Split the comma-separated coordinate string into a list of "start..end"
+# entries, one per annotated domain. The coordinate files end with a trailing
+# comma, so the empty last element is dropped.
+df["pfam_coords_list"] = df["pfam_coords"].apply(lambda s: str(s).split(",")[:-1])
 
-# Coordinates of the last core domain, taken from the per-gene coordinate list
-# at the index found above (0 if the gene has no core domain).
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["last_core_domain_coords"] = [
+# Coordinates of the last core domain (0 when there is none, or when the
+# index falls outside the coordinate list)
+df["last_core_domain_coords"] = [
     a[b] if b >= 0 and b < len(a) else 0
-    for a, b in df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties[
-        ["pfam_coords_list", "last_core_domain_index"]
-    ].to_numpy()
+    for a, b in df[["pfam_coords_list", "last_core_domain_index"]].to_numpy()
 ]
-# Modified the lambda to robustly extract numeric part and handle non-string types
-# Keep only the END position of the "start..end" pair.
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["last_core_domain_coord"] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["last_core_domain_coords"].apply(
+
+# Keep only the END position of the "start..end" pair
+df["last_core_domain_coord"] = df["last_core_domain_coords"].apply(
     lambda x: re.search(r'\d+', str(x).split('..')[-1]).group() if isinstance(x, str) and '..' in x else '0'
 )
+
 # Length of the protein segment downstream of the last core domain
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["n_term_no_aa"] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["sequence_length"] -df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["last_core_domain_coord"].astype("int")
-# Genes with no core domain get 0 instead of the full sequence length
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties.loc[df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["n_term_no_aa"]== df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["sequence_length"], "n_term_no_aa"] = 0
-# Extension longer than 100 aa ...
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["potentially_evolved"] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["n_term_no_aa"].apply(lambda s: True if s>100 else False)
-# ... and a structural domain present
-df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["potentially_evolved"]  = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["potentially_evolved"] & df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["struct_pfam_contain"]
-print(df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties)
-print(df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist_chemical_properties["potentially_evolved"].value_counts())
+df["n_term_no_aa"] = df["sequence_length"] - df["last_core_domain_coord"].astype("int")
+
+# Genes with no core domain (or with no usable coordinates) would otherwise
+# get the full sequence length here; set them to 0 instead.
+df.loc[df["n_term_no_aa"] == df["sequence_length"], "n_term_no_aa"] = 0
+
+# Extension longer than 100 aa.
+# NOTE: this is NOT additionally gated on struct_pfam_contain. The gate is
+# redundant: a gene with no core domain was already set to 0 above, so
+# n_term_no_aa > 100 implies a core domain was found.
+df["potentially_evolved"] = df["n_term_no_aa"].apply(lambda s: True if s > 100 else False)
+
+print(df["potentially_evolved"].value_counts())
 
 #%% number of immunity domains close to genes
 # Count how many of the domains annotated on the neighbouring genes are
