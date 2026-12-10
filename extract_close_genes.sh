@@ -1,6 +1,6 @@
 #!/bin/bash
 ###############################################################################
-# neighbor_domains.sh
+# extract_close_genes.sh
 #
 # Description:
 #   For each gene in an input list, retrieves the Pfam domains annotated on its
@@ -28,10 +28,10 @@
 #   gene, and a message for every genome whose Pfam file is missing.
 #
 # Usage:
-#   ./neighbor_domains.sh <input_txt> <output_file> [img_data_dir]
+#   ./extract_close_genes.sh <input_txt> <output_file> [img_data_dir]
 #
 # Example:
-#   ./neighbor_domains.sh positive_genes.txt pos_neighbors.txt /path/to/IMG
+#   ./extract_close_genes.sh positive_genes.txt pos_neighbors.txt /path/to/IMG
 ###############################################################################
 
 # --- Argument validation ------------------------------------------------------
