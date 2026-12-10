@@ -98,7 +98,7 @@ if [ -f "$python_script_path" ]; then
 else
     echo "Bash script not found: $python_script_path"
 fi
-## Write if every time...
+
 echo "Finsed the eld feature , in the file ""$name"_pfam.txt" "
 # The output is a txt file with genome, gene, pfam, pfam id and 1 if there is
 # an eld + toxic + mobile pfam, 0 if not, in that order. The pfam id and pfam
@@ -163,7 +163,7 @@ if [ -f "$python_script_path" ]; then
 else
     echo "Bash script not found: $python_script_path"
 fi
-## Write if every time...
+
 echo "Finsed the eld feature , in the file ""$name"_pfam.txt""
 
 # Run script for mix fix domains
@@ -174,7 +174,7 @@ if [ -f "$bash_script_path" ]; then
     bash "$bash_script_path"
 else
     echo "Bash script not found: $bash_script_path"
-fi    # <-- NOTE: this "fi" was missing in the original script (see notes)
+fi   
 
 # Run script for mix fix domains
 # Mixed/fixed domain feature, derived from the RPS-BLAST output.
@@ -184,7 +184,7 @@ if [ -f "$python_script_path" ]; then
     python3 "$python_script_path" $name
 else
     echo "Bash script not found: $python_script_path"
-fi    # <-- NOTE: this "else" branch was empty and the "fi" was missing
+fi   
       #     in the original script (see notes)
 
 # Merge all feature files into the final feature table.
@@ -195,5 +195,5 @@ if [ -f "$python_script_path" ]; then
 else
     echo "Bash script not found: $python_script_path"
 fi
-## Write if every time...
+
 echo "Finsed the eld feature , in the file ""$name"_pfam.txt""
