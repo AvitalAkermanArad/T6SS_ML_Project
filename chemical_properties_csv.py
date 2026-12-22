@@ -300,21 +300,10 @@ def calc_disorder(fastaseq):
     return running_sum/len(fastaseq)
 
 
-def pi_calc(fastaseq):
-    """
-    Isoelectric point (pI) of the protein, computed with Biopython.
-    INPUT:  str  - amino acid sequence
-    OUTPUT: float - isoelectric point
-    """
-    analysis = ProteinAnalysis(fastaseq)
-    isoelectric_point = analysis.isoelectric_point()
-    return isoelectric_point
-
-
 # =============================================================================
 # Main: build a feature table, one row per protein in the FASTA file
 # =============================================================================
-df = pd.DataFrame(columns=["gene_id","genome_id","sequence","sequence_length","mean_hydrophobicity","mean_charge","mean_mw","mean_aromaty","mean_order","mean_disorder","pi"])
+df = pd.DataFrame(columns=["gene_id","genome_id","sequence","sequence_length","mean_hydrophobicity","mean_charge","mean_mw","mean_aromaty","mean_order","mean_disorder"])
 
 records = SeqIO.parse(fasta_file_path, "fasta")
 number = 1
@@ -331,7 +320,7 @@ for record in records:
     print(number)  # progress counter
 
     # Compute all features and append them as a new row.
-    df.loc[len(df)] = [gene_id,header[1],str(record.seq),len(str(record.seq)),calc_hyd(record.seq),calc_charge(record.seq),calc_mw(record.seq),calc_aromaty(record.seq),calc_order(record.seq),calc_disorder(record.seq),pi_calc(record.seq)]
+    df.loc[len(df)] = [gene_id,header[1],str(record.seq),len(str(record.seq)),calc_hyd(record.seq),calc_charge(record.seq),calc_mw(record.seq),calc_aromaty(record.seq),calc_order(record.seq),calc_disorder(record.seq)]
 
 # --- Glycine-zipper-like motif ------------------------------------------------
 # Binary feature: 1 if a G-x-x-x-G motif occurs within the first 50 residues
