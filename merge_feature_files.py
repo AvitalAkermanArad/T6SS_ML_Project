@@ -140,7 +140,7 @@ df_merge__signal_p_pfams_close_COGs_latter_1_choords=df_merge__signal_p_pfams_cl
 # + distance from the nearest T6SS core gene.
 # The sentinel value written by the distance script when no core gene was found
 # on the scaffold is converted to -1.
-df_dist=pd.read_csv(f"distance_from_cog_pfam_t6ss_core_{name}.txt",header=None,sep=" ",names=["genome_id","gene_id","dist"]) 
+df_dist=pd.read_csv(f"distance_from_cog_pfam_t6ss_core_{name}.txt",header=None,sep=" ",names=["genome_id","gene_id","dist_cog_pfam"]) 
 df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist=df_merge__signal_p_pfams_close_COGs_latter_1_choords.merge(df_dist,on=["gene_id","genome_id"],how="left")
 df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist['dist'] = df_merge__signal_p_pfams_close_COGs_latter_1_choords_dist['dist'].replace(10000000000000, -1)
 
