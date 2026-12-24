@@ -45,15 +45,15 @@ annotation data (see [Input data](#input-data)).
 
 | Script | Feature produced |
 |---|---|
-| `run_feature_extraction.sh` | master script: runs every step below and merges the results |
-| `pfam_ids_and_names.sh` | Pfam domain IDs and names per gene |
-| `domain_features.py` | binary domain features: toxic, eukaryotic-like, mobile element, abundant and structural domains |
+| `master_t6ss_features.sh` | master script: runs every step below and merges the results |
+| `extract_pfam_ids.sh` | Pfam domain IDs and names per gene |
+| `domain__presence.py` | binary domain features: toxic, eukaryotic-like, mobile element, abundant and structural domains |
 | `signal_p_presence_feature.sh` | signal peptide presence |
-| `neighbor_domains.sh` | Pfam domains of the two neighbouring genes |
-| `pfam_coordinates.sh` | start and end position of each domain along the protein |
-| `extract_cog.sh` | COG annotation per gene |
-| `distance_from_t6ss_core.sh` | genomic distance from the nearest T6SS core component |
-| `chemical_properties.py` | sequence-based physicochemical properties and the glycine-zipper feature |
+| `extract_close_genes.sh` | Pfam domains of the two neighbouring genes |
+| `extract_pfam_choords.sh` | start and end position of each domain along the protein |
+| `COGs_extraction.sh` | COG annotation per gene |
+| `dis_from_core_t6ss_new.sh` | genomic distance from the nearest T6SS core component |
+| `chemical_properties_csv.py` | sequence-based physicochemical properties and the glycine-zipper feature |
 | `merge_feature_files.py` | merges all of the above into one feature table |
 
 The output of this stage is a single feature table, one row per gene.
@@ -62,8 +62,8 @@ The output of this stage is a single feature table, one row per gene.
 
 | File | Purpose |
 |---|---|
-| `t6ss_model.py` | trains the classifier, evaluates it and classifies new genes |
-| `requirements.txt` | the package versions this script needs |
+| `t6ss_model_f.py` | trains the classifier, evaluates it and classifies new genes |
+| `model_requirements.txt` | the package versions this script needs |
 
 The model takes the feature table as input and runs on an ordinary computer.
 
@@ -134,10 +134,10 @@ Both scripts take `--ref_dir` if these files are kept elsewhere.
 The model works on the feature table produced by the extraction pipeline. Once
 that table exists, this stage runs on an ordinary computer: no cluster and no
 access to the IMG annotation data are needed. This is the stage
-`requirements.txt` is for.
+`model_requirements.txt` is for.
 
 ```bash
-python t6ss_model.py --data_dir . --output_dir results
+python t6ss_model_f.py --data_dir . --output_dir results
 ```
 
 Useful options:
@@ -188,7 +188,7 @@ Written to `--output_dir`:
 2. Install the model's      python -m pip install -r requirements.txt
    dependencies             on whichever machine runs the model
 
-3. Train and classify       python t6ss_model.py
+3. Train and classify       python t6ss_model_f.py
 ```
 
 ---
