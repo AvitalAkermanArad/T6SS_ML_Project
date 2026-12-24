@@ -1,0 +1,26 @@
+# Package versions used for the analysis in this repository.
+# Recorded from the Google Colab environment in which the model was trained.
+#
+# Python 3.13.18
+#
+# Recreate the environment with:
+#     python -m venv .venv
+#     .venv\Scripts\Activate.ps1          (Windows PowerShell)
+#     source .venv/bin/activate           (macOS / Linux)
+#     python -m pip install -r requirements.txt
+
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+matplotlib==3.10.0
+seaborn==0.13.2
+
+# Used by the notebook for the feature-importance figures
+shap==0.54.1
+
+# Imported by the notebook; not used by the final model
+imbalanced-learn==0.14.2
+
+# Required by the feature-extraction scripts, not by the model itself
+biopython
